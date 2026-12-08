@@ -179,6 +179,7 @@ fn main() -> ah::Result<()> {
             .write_style_or("FEEDREADER_LOG_STYLE", "auto"),
     );
 
+    #[allow(deprecated)] // ring::default_provider: no support for post-quantum algorithms
     let _ = rustls::crypto::ring::default_provider().install_default();
 
     let opts = Opts::parse();
